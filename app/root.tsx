@@ -10,7 +10,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import { useEffect, useRef, useState } from "react";
+import { AuthProvider } from "~/contexts/auth";
+import { useAuth } from "~/hooks/use-auth";
+import AppLoadingIndicator from "./components/ui/app-loader";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -43,28 +45,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Main() {
+  const { isLoading } = useAuth();
+
+  if (isLoading) return <AppLoadingIndicator />;
+  return <Outlet />;
+}
+
 const queryClient = new QueryClient();
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const initRef = useRef(false);
-
-  useEffect(() => {
-    const initApp = () => {
-      if (initRef.current) return;
-
-      // check auth state
-      // ...
-      setIsLoading(false);
-      initRef.current = true;
-    };
-    initApp();
-  }, []);
-
-  if (isLoading) return "Loading...";
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <AuthProvider>
+        <Main />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

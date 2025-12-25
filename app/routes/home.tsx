@@ -1,4 +1,4 @@
-import { Button } from "~/components/ui/button";
+import { Navigate } from "react-router";
 import type { Route } from "./+types/home";
 
 export function meta({}: Route.MetaArgs) {
@@ -9,9 +9,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return (
-    <main className="p-8 text-primary font-medium">
-      <Button>Hello Flowva</Button>
-    </main>
-  );
+  return <Navigate to={"/dashboard"} replace />;
 }
