@@ -6,9 +6,11 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { useEffect, useRef, useState } from "react";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -41,8 +43,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+const queryClient = new QueryClient();
+
 export default function App() {
-  return <Outlet />;
+  const [isLoading, setIsLoading] = useState(true);
+  const initRef = useRef(false);
+
+  useEffect(() => {
+    const initApp = () => {
+      if (initRef.current) return;
+
+      // check auth state
+      // ...
+      setIsLoading(false);
+      initRef.current = true;
+    };
+    initApp();
+  }, []);
+
+  if (isLoading) return "Loading...";
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Outlet />
+    </QueryClientProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
