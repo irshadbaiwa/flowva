@@ -1,6 +1,4 @@
-import type { Route } from "./+types/home";
-
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   return [
     { title: "Flowvahub" },
     { name: "description", content: "Discover, manage, and share top tools!" },
@@ -8,5 +6,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <main className="p-8 text-primary font-medium">Home page</main>;
+  return <main className="">Home page</main>;
 }
