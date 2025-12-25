@@ -1,3 +1,5 @@
+import { SignupForm } from "~/components/signup-form";
+
 export function meta({}) {
   return [
     { title: "Flowvahub | Sign Up" },
@@ -6,5 +8,9 @@ export function meta({}) {
 }
 
 export default function Signup() {
-  return <main className="font-medium">Sign up</main>;
+  return (
+    <div className="w-full max-w-sm">
+      <SignupForm />
+    </div>
+  );
 }
